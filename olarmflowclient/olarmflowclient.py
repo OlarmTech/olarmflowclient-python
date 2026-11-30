@@ -555,6 +555,30 @@ class OlarmFlowClient:
         """Set a device area to sleep armed."""
         return await self._api_send_action(device_id, "area-sleep", area_num)
 
+    async def send_device_fence_on(
+        self, device_id: str, zone_num: int = 0
+    ) -> dict[str, Any]:
+        """Energise an electric fence energizer.
+
+        ``zone_num`` 0 switches the whole energizer, which is the only form
+        Olarm accepts for an energizer-only device: area and zone commands are
+        rejected with "Use fence control". Non-zero values are sent as-is but
+        their meaning is unconfirmed.
+        """
+        return await self._api_send_action(device_id, "fence-on", zone_num)
+
+    async def send_device_fence_off(
+        self, device_id: str, zone_num: int = 0
+    ) -> dict[str, Any]:
+        """De-energise an electric fence energizer.
+
+        ``zone_num`` 0 switches the whole energizer, which is the only form
+        Olarm accepts for an energizer-only device: area and zone commands are
+        rejected with "Use fence control". Non-zero values are sent as-is but
+        their meaning is unconfirmed.
+        """
+        return await self._api_send_action(device_id, "fence-off", zone_num)
+
     async def send_device_zone_bypass(
         self, device_id: str, zone_num: int
     ) -> dict[str, Any]:
