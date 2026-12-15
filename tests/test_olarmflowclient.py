@@ -477,6 +477,30 @@ class TestOlarmFlowClient:
             await client.send_device_fence_off(device_id)
             mock_action.assert_called_with(device_id, "fence-off", 0)
 
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize(
+        "method_name,action_cmd",
+        [
+            ("send_user_panic", "user-panic"),
+            ("send_user_panic_fire", "user-panic-fire"),
+            ("send_user_panic_medical", "user-panic-medical"),
+        ],
+    )
+    async def test_user_panic_methods(
+        self, access_token, device_id, method_name, action_cmd
+    ):
+        """Each user panic posts its own action for the device."""
+        client = OlarmFlowClient(access_token)
+        expected_result = {"actionStatus": "OK"}
+
+        with patch.object(
+            client, "_api_send_action", return_value=expected_result
+        ) as mock_action:
+            result = await getattr(client, method_name)(device_id)
+
+            assert result == expected_result
+            mock_action.assert_called_once_with(device_id, action_cmd, 0)
+
     def test_set_mqtt_status_callback(self, access_token):
         """Test setting MQTT status callback."""
         client = OlarmFlowClient(access_token)
