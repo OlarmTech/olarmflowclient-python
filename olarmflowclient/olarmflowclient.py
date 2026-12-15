@@ -398,14 +398,21 @@ class OlarmFlowClient:
                 jsonBody={"actionCmd": action_cmd, "actionNum": action_num},
             )
 
-        body: dict[str, Any] = {"actionCmd": action_cmd, "actionNum": action_num}
         if node_device_id is not None:
-            body["nodeDeviceId"] = node_device_id
+            return await self._api_make_request(
+                "POST",
+                f"/api/v4/devices/{device_id}/actions",
+                jsonBody={
+                    "actionCmd": action_cmd,
+                    "actionNum": action_num,
+                    "nodeDeviceId": node_device_id,
+                },
+            )
 
         return await self._api_make_request(
             "POST",
             f"/api/v4/devices/{device_id}/actions",
-            jsonBody=body,
+            jsonBody={"actionCmd": action_cmd, "actionNum": action_num},
         )
 
     def _handle_api_error(self, err: OlarmFlowClientApiError) -> None:
