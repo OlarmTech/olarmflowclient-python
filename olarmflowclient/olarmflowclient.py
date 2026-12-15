@@ -567,6 +567,26 @@ class OlarmFlowClient:
         """Set a device area to sleep armed."""
         return await self._api_send_action(device_id, "area-sleep", area_num)
 
+    async def send_device_fence_on(
+        self, device_id: str, zone_num: int = 0
+    ) -> dict[str, Any]:
+        """Energise an electric fence energizer.
+
+        ``zone_num`` 0 switches the whole energizer (Nemtek only). 1 or higher
+        switches a single fence zone: 1-4 on Nemtek, 1-32 on JVA.
+        """
+        return await self._api_send_action(device_id, "fence-on", zone_num)
+
+    async def send_device_fence_off(
+        self, device_id: str, zone_num: int = 0
+    ) -> dict[str, Any]:
+        """De-energise an electric fence energizer.
+
+        ``zone_num`` 0 switches the whole energizer (Nemtek only). 1 or higher
+        switches a single fence zone: 1-4 on Nemtek, 1-32 on JVA.
+        """
+        return await self._api_send_action(device_id, "fence-off", zone_num)
+
     async def send_device_zone_bypass(
         self, device_id: str, zone_num: int
     ) -> dict[str, Any]:

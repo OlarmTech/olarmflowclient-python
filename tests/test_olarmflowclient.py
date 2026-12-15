@@ -461,6 +461,22 @@ class TestOlarmFlowClient:
             assert result == expected_result
             mock_action.assert_called_once_with(device_id, "area-arm", 1)
 
+    @pytest.mark.asyncio
+    async def test_send_device_fence_switches_whole_energizer_by_default(
+        self, access_token, device_id
+    ):
+        """Fence commands default to actionNum 0, i.e. the whole energizer."""
+        client = OlarmFlowClient(access_token)
+
+        with patch.object(
+            client, "_api_send_action", return_value={"actionStatus": "OK"}
+        ) as mock_action:
+            await client.send_device_fence_on(device_id)
+            mock_action.assert_called_with(device_id, "fence-on", 0)
+
+            await client.send_device_fence_off(device_id)
+            mock_action.assert_called_with(device_id, "fence-off", 0)
+
     def test_set_mqtt_status_callback(self, access_token):
         """Test setting MQTT status callback."""
         client = OlarmFlowClient(access_token)
@@ -519,6 +535,8 @@ class TestOlarmFlowClient:
             ("send_device_area_sleep", "area-sleep", 1),
             ("send_device_zone_bypass", "zone-bypass", 2),
             ("send_device_zone_unbypass", "zone-unbypass", 2),
+            ("send_device_fence_on", "fence-on", 0),
+            ("send_device_fence_off", "fence-off", 0),
             ("send_device_pgm_open", "pgm-open", 3),
             ("send_device_pgm_close", "pgm-close", 3),
             ("send_device_pgm_pulse", "pgm-pulse", 3),
