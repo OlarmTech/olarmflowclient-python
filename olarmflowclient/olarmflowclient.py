@@ -767,6 +767,14 @@ class OlarmFlowClient:
         """Send User Panic."""
         return await self._api_send_action(device_id, "user-panic", 0)
 
+    async def send_user_panic_fire(self, device_id: str) -> dict[str, Any]:
+        """Send User Fire Panic."""
+        return await self._api_send_action(device_id, "user-panic-fire", 0)
+
+    async def send_user_panic_medical(self, device_id: str) -> dict[str, Any]:
+        """Send User Medical Panic."""
+        return await self._api_send_action(device_id, "user-panic-medical", 0)
+
     async def start_mqtt_async(
         self,
         user_id: str,
